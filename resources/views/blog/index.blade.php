@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="fr">
 <head>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-4X9B9HDC4D"></script>
@@ -12,18 +12,19 @@
 
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="google-adsense-account" content="ca-pub-4245635349326760">
 
-    <title>Blog - API Trouve-mot | Articles sur les API linguistiques et la génération de mots</title>
-    <meta name="description" content="Découvrez nos articles sur les API linguistiques, la génération de mots aléatoires, l'éducation numérique et bien plus encore. Conseils, guides et actualités pour vos projets." />
+    <title>{{ $currentPage > 1 ? "Blog - Page {$currentPage}" : 'Blog' }} - API Trouve-mot | Articles sur les mots</title>
+    <meta name="description" content="Découvrez nos articles sur les API linguistiques, la génération de mots aléatoires et l'éducation numérique{{ $currentPage > 1 ? " — page {$currentPage}" : '' }}." />
     <meta name="keywords" content="API linguistiques, génération de mots, éducation numérique, API français, mots aléatoires" />
-    <link rel="canonical" href="{{ url('/blog') }}" />
+    <link rel="canonical" href="{{ $currentPage > 1 ? route('blog.index', ['page' => $currentPage]) : route('blog.index') }}" />
     <link rel="sitemap" type="application/xml" href="{{ url('/sitemap.xml') }}" />
     
     <!-- Open Graph -->
     <meta property="og:title" content="Blog - API Trouve-mot" />
     <meta property="og:description" content="Articles sur les API linguistiques et la génération de mots" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="{{ url('/blog') }}" />
+    <meta property="og:url" content="{{ $currentPage > 1 ? route('blog.index', ['page' => $currentPage]) : route('blog.index') }}" />
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -101,7 +102,7 @@
     <div id="app">
         <header class="border-bottom py-2 position-sticky bg-white top-0 left-0 w-100 align-items-center justify-content-between px-3">
             <a href="/" class="d-flex align-items-center link-dark text-decoration-none">
-                <img src="{{asset('img/logo.webp')}}" width="50" class="logo me-2"/>
+                <img src="{{asset('img/logo.webp')}}" width="50" height="50" class="logo me-2" alt="Logo Trouve-mot"/>
                 <span class="h6 text-muted m-0 fs-5 fw-semibold">Trouve-mot</span>
             </a>
 
@@ -206,4 +207,3 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3" crossorigin="anonymous"></script>
 </body>
 </html>
-

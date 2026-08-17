@@ -242,19 +242,26 @@ class BlogController extends Controller
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
         $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
         
-        // Page d'accueil
-        $xml .= '  <url>' . "\n";
-        $xml .= '    <loc>' . $baseUrl . '</loc>' . "\n";
-        $xml .= '    <changefreq>weekly</changefreq>' . "\n";
-        $xml .= '    <priority>1.0</priority>' . "\n";
-        $xml .= '  </url>' . "\n";
-        
-        // Page blog
-        $xml .= '  <url>' . "\n";
-        $xml .= '    <loc>' . $baseUrl . '/blog</loc>' . "\n";
-        $xml .= '    <changefreq>daily</changefreq>' . "\n";
-        $xml .= '    <priority>0.9</priority>' . "\n";
-        $xml .= '  </url>' . "\n";
+        $staticPages = [
+            ['path' => '', 'changefreq' => 'weekly', 'priority' => '1.0'],
+            ['path' => '/outils-et-guides', 'changefreq' => 'monthly', 'priority' => '0.9'],
+            ['path' => '/generateur-de-mots-aleatoires', 'changefreq' => 'weekly', 'priority' => '0.9'],
+            ['path' => '/mots-commencant-par-une-lettre', 'changefreq' => 'weekly', 'priority' => '0.9'],
+            ['path' => '/mots-par-longueur', 'changefreq' => 'weekly', 'priority' => '0.9'],
+            ['path' => '/idees-jeux-de-mots', 'changefreq' => 'monthly', 'priority' => '0.8'],
+            ['path' => '/guide-api-mots-aleatoires', 'changefreq' => 'monthly', 'priority' => '0.8'],
+            ['path' => '/blog', 'changefreq' => 'daily', 'priority' => '0.8'],
+            ['path' => '/a-propos', 'changefreq' => 'yearly', 'priority' => '0.5'],
+            ['path' => '/confidentialite', 'changefreq' => 'yearly', 'priority' => '0.3'],
+        ];
+
+        foreach ($staticPages as $page) {
+            $xml .= '  <url>' . "\n";
+            $xml .= '    <loc>' . htmlspecialchars($baseUrl . $page['path'], ENT_XML1) . '</loc>' . "\n";
+            $xml .= '    <changefreq>' . $page['changefreq'] . '</changefreq>' . "\n";
+            $xml .= '    <priority>' . $page['priority'] . '</priority>' . "\n";
+            $xml .= '  </url>' . "\n";
+        }
         
         // Articles du blog
         foreach ($articles as $article) {
@@ -282,4 +289,3 @@ class BlogController extends Controller
             ->header('Content-Type', 'application/xml; charset=utf-8');
     }
 }
-

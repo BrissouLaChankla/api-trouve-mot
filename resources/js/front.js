@@ -22,6 +22,13 @@ document.addEventListener("DOMContentLoaded", function (event) {
         toggleMobileMenu();
     });
 
+    burger.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            toggleMobileMenu();
+        }
+    });
+
     mobileLinks.forEach(link => {
         link.addEventListener("click", () => {
             toggleMobileMenu();
@@ -30,4 +37,3 @@ document.addEventListener("DOMContentLoaded", function (event) {
 
 
 });
-

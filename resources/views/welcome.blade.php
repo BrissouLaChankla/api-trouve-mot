@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="fr">
 <head>
     <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4X9B9HDC4D"></script>
@@ -13,11 +13,20 @@
 
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="google-adsense-account" content="ca-pub-4245635349326760">
 
     <title>API Trouve-mot - Génère des mots aléatoires gratuitement !</title>
-    <meta name="description" content="API Trouve-mot permet de générer des mots aléatoires et de leur catégorie. C'est totalement gratuit !" />
+    <meta name="description" content="Générez gratuitement des mots français aléatoires par lettre, catégorie ou longueur grâce à l’API Trouve-mot." />
     <link rel="canonical" href="{{ url('/') }}" />
     <link rel="sitemap" type="application/xml" href="{{ url('/sitemap.xml') }}" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Trouve-mot" />
+    <meta property="og:title" content="API Trouve-mot - Générateur de mots français" />
+    <meta property="og:description" content="Générez gratuitement des mots français aléatoires par lettre, catégorie ou longueur." />
+    <meta property="og:url" content="{{ url('/') }}" />
+    <meta property="og:image" content="{{ asset('android-chrome-512x512.png') }}" />
+    <meta name="twitter:card" content="summary" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Secular+One&display=swap" rel="stylesheet">
@@ -47,7 +56,20 @@
     @vite(['resources/css/app.css', 'resources/scss/app.scss', 'resources/js/app.js'])
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4245635349326760"
      crossorigin="anonymous"></script>
-     
+    <script type="application/ld+json">
+        {!! json_encode([
+            '@context' => 'https://schema.org',
+            '@type' => 'WebApplication',
+            'name' => 'API Trouve-mot',
+            'url' => url('/'),
+            'applicationCategory' => 'DeveloperApplication',
+            'operatingSystem' => 'Tous',
+            'inLanguage' => 'fr-FR',
+            'isAccessibleForFree' => true,
+            'description' => 'API gratuite et outils pour générer des mots français aléatoires par lettre, catégorie ou longueur.',
+            'offers' => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'EUR'],
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+    </script>
 
     </head>
 <body class="antialiased">
@@ -57,7 +79,7 @@
     <div id="app">
         <header class="border-bottom py-2 position-sticky bg-white top-0 left-0 w-100  align-items-center justify-content-between px-3">
             <a href="/" class="d-flex align-items-center  link-dark text-decoration-none ">
-                <img src="{{asset('img/logo.webp')}}" width="50" class="logo me-2"/>
+                <img src="{{asset('img/logo.webp')}}" width="50" height="50" class="logo me-2" alt="Logo Trouve-mot"/>
               <span class="h6 text-muted m-0 fs-5 fw-semibold">Trouve-mot</span>
             </a>
 
@@ -144,7 +166,7 @@
                             <div class="modal-dialog modal-lg">
                                 <div class="modal-content">
                                     <div class="modal-header">
-                                        <h1 class="modal-title fs-5" id="exampleModalLabel">Toutes les catégories</h1>
+                                        <h2 class="modal-title fs-5" id="exampleModalLabel">Toutes les catégories</h2>
                                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                     </div>
                                     <div class="modal-body">
