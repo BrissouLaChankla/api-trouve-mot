@@ -14,6 +14,7 @@
                     <li class="breadcrumb-item active" aria-current="page">Confidentialité</li>
                 </ol>
             </nav>
+            <p class="content-eyebrow mb-3">Vie privée</p>
             <h1 class="display-5 mb-3">Politique de confidentialité</h1>
             <p class="lead text-muted mb-0">Cette page explique quelles données peuvent être traitées lors de la consultation de Trouve-mot et quels services tiers participent au fonctionnement du site.</p>
             <p class="small text-muted mt-3 mb-0">Dernière mise à jour : 17 août 2026</p>

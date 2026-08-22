@@ -43,6 +43,7 @@
                 <li class="breadcrumb-item active" aria-current="page">Générateur aléatoire</li>
             </ol>
         </nav>
+        <p class="content-eyebrow mb-3">Outil gratuit</p>
         <h1 class="display-5 mb-3">Générateur de mots aléatoires français</h1>
         <p class="lead text-muted">Lancez un tirage immédiat pour un jeu, un exercice de vocabulaire, une histoire ou une idée créative. Chaque mot est accompagné de sa catégorie.</p>
 

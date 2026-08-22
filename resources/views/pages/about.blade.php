@@ -31,6 +31,7 @@
                 <li class="breadcrumb-item active" aria-current="page">À propos</li>
             </ol>
         </nav>
+        <p class="content-eyebrow mb-3">Le projet</p>
         <h1 class="display-5 mb-3">À propos de Trouve-mot</h1>
         <p class="lead text-muted mb-0">Trouve-mot est un projet indépendant qui met à disposition une API et des outils simples pour tirer des mots français selon plusieurs critères.</p>
     </div>

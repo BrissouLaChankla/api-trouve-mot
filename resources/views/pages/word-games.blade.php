@@ -33,7 +33,7 @@
                     <li class="breadcrumb-item active" aria-current="page">Idées de jeux</li>
                 </ol>
             </nav>
-            <p class="text-muted fw-semibold mb-2">GUIDE PRATIQUE · Mis à jour le 17 août 2026</p>
+            <p class="content-eyebrow mb-3">Guide pratique · Mis à jour le 17 août 2026</p>
             <h1 class="display-5 mb-3">7 idées de jeux à faire avec des mots aléatoires</h1>
             <p class="lead text-muted mb-0">Un téléphone, quelques joueurs et une liste de mots suffisent. Voici des règles faciles à expliquer, des variantes pour régler la difficulté et des conseils pour garder chaque partie fluide.</p>
         </div>

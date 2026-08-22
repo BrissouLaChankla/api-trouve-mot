@@ -30,7 +30,7 @@
                 <li class="breadcrumb-item active" aria-current="page">Outils &amp; guides</li>
             </ol>
         </nav>
-        <p class="text-muted fw-semibold mb-2">RESSOURCES GRATUITES</p>
+        <p class="content-eyebrow mb-3">Ressources gratuites</p>
         <h1 class="display-5 mb-3">Outils et guides autour des mots français</h1>
         <p class="lead text-muted mb-0">Une sélection de générateurs directement utilisables, de méthodes de jeu et d’exemples de code pour trouver le bon mot sans perdre de temps.</p>
     </div>

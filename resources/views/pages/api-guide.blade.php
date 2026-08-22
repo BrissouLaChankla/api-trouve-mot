@@ -34,7 +34,7 @@
                     <li class="breadcrumb-item active" aria-current="page">Guide de l’API</li>
                 </ol>
             </nav>
-            <p class="text-muted fw-semibold mb-2">GUIDE TECHNIQUE · Mis à jour le 17 août 2026</p>
+            <p class="content-eyebrow mb-3">Guide technique · Mis à jour le 17 août 2026</p>
             <h1 class="display-5 mb-3">Intégrer l’API de mots aléatoires Trouve-mot</h1>
             <p class="lead text-muted mb-0">L’API renvoie des mots français et leur catégorie au format JSON. Ce guide explique les routes disponibles et montre une intégration robuste en JavaScript, PHP et Python.</p>
         </div>

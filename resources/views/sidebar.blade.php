@@ -1,46 +1,53 @@
-<aside class="d-flex flex-column shadow-sm top-0 left-0 flex-shrink-0 p-3 bg-white vh-100 position-fixed sidebar overflow-y-auto" style="width: 280px;" aria-label="Navigation principale">
-    <a href="{{ url('/') }}" class="d-flex align-items-center pb-3 mb-3 link-dark text-decoration-none border-bottom">
-        <img src="{{ asset('img/logo.webp') }}" width="50" height="50" class="logo me-2" alt="Logo Trouve-mot">
-        <span class="h6 text-muted m-0 fs-5 fw-semibold">Trouve-mot</span>
+@php
+    $contentSectionOpen = request()->routeIs('content.*');
+@endphp
+
+<aside class="d-flex flex-column top-0 left-0 flex-shrink-0 p-3 vh-100 position-fixed sidebar site-sidebar overflow-y-auto" style="width: 280px;" aria-label="Navigation principale">
+    <a href="{{ url('/') }}" class="sidebar-brand text-decoration-none">
+        <span class="sidebar-brand-logo">
+            <img src="{{ asset('img/logo.webp') }}" width="46" height="46" class="logo" alt="Logo Trouve-mot">
+        </span>
+        <span class="sidebar-brand-copy">
+            <strong>Trouve-mot</strong>
+            <small>API de mots français</small>
+        </span>
     </a>
 
-    <nav aria-label="Sommaire et ressources">
-        <ul class="list-unstyled ps-0">
-            <li class="mb-1">
-                <button class="btn btn-toggle align-items-center rounded" data-bs-toggle="collapse" data-bs-target="#mots-collapse" aria-expanded="{{ request()->routeIs('content.*') ? 'false' : 'true' }}">
-                    Mot
+    <nav aria-label="Sommaire et ressources" class="mt-3">
+        <ul class="list-unstyled ps-0 sidebar-nav">
+            <li class="sidebar-nav-group">
+                <button class="sidebar-section-toggle" data-bs-toggle="collapse" data-bs-target="#mots-collapse" aria-expanded="{{ $contentSectionOpen ? 'false' : 'true' }}">
+                    Documentation
                 </button>
-                <div class="collapse {{ request()->routeIs('content.*') ? '' : 'show' }}" id="mots-collapse">
-                    <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small">
-                        <li><a href="{{ url('/') }}#random" class="link-dark rounded">Aléatoire</a></li>
-                        <li><a href="{{ url('/') }}#startwith" class="link-dark rounded">Commençant par _</a></li>
-                        <li><a href="{{ url('/') }}#belongsto" class="link-dark rounded">Appartenant à la catégorie _</a></li>
-                        <li><a href="{{ url('/') }}#size" class="link-dark rounded">Selon sa longueur</a></li>
-                        <li><a href="{{ url('/') }}#daily" class="link-dark rounded">Du jour / semaine / mois</a></li>
+                <div class="collapse {{ $contentSectionOpen ? '' : 'show' }}" id="mots-collapse">
+                    <ul class="list-unstyled sidebar-subnav">
+                        <li><a href="{{ url('/') }}#random" class="sidebar-link">Mots aléatoires</a></li>
+                        <li><a href="{{ url('/') }}#startwith" class="sidebar-link">Par première lettre</a></li>
+                        <li><a href="{{ url('/') }}#belongsto" class="sidebar-link">Par catégorie</a></li>
+                        <li><a href="{{ url('/') }}#size" class="sidebar-link">Par longueur</a></li>
+                        <li><a href="{{ url('/') }}#daily" class="sidebar-link">Jour, semaine et mois</a></li>
                     </ul>
                 </div>
             </li>
 
-            <li class="border-top my-3"></li>
-
-            <li class="mb-1">
-                <button class="btn btn-toggle align-items-center rounded" data-bs-toggle="collapse" data-bs-target="#ressources-collapse" aria-expanded="{{ request()->routeIs('content.*') ? 'true' : 'false' }}">
+            <li class="sidebar-nav-group">
+                <button class="sidebar-section-toggle" data-bs-toggle="collapse" data-bs-target="#ressources-collapse" aria-expanded="{{ $contentSectionOpen ? 'true' : 'false' }}">
                     Outils &amp; guides
                 </button>
-                <div class="collapse {{ request()->routeIs('content.*') ? 'show' : '' }}" id="ressources-collapse">
-                    <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small">
-                        <li><a href="{{ route('content.index') }}" class="link-dark rounded">Toutes les ressources</a></li>
-                        <li><a href="{{ route('content.random') }}" class="link-dark rounded">Générateur aléatoire</a></li>
-                        <li><a href="{{ route('content.letter') }}" class="link-dark rounded">Mots par lettre</a></li>
-                        <li><a href="{{ route('content.length') }}" class="link-dark rounded">Mots par longueur</a></li>
-                        <li><a href="{{ route('content.games') }}" class="link-dark rounded">Idées de jeux</a></li>
-                        <li><a href="{{ route('content.api-guide') }}" class="link-dark rounded">Guide de l’API</a></li>
+                <div class="collapse {{ $contentSectionOpen ? 'show' : '' }}" id="ressources-collapse">
+                    <ul class="list-unstyled sidebar-subnav">
+                        <li><a href="{{ route('content.index') }}" class="sidebar-link {{ request()->routeIs('content.index') ? 'is-active' : '' }}" @if(request()->routeIs('content.index')) aria-current="page" @endif>Toutes les ressources</a></li>
+                        <li><a href="{{ route('content.random') }}" class="sidebar-link {{ request()->routeIs('content.random') ? 'is-active' : '' }}" @if(request()->routeIs('content.random')) aria-current="page" @endif>Générateur aléatoire</a></li>
+                        <li><a href="{{ route('content.letter') }}" class="sidebar-link {{ request()->routeIs('content.letter') ? 'is-active' : '' }}" @if(request()->routeIs('content.letter')) aria-current="page" @endif>Mots par lettre</a></li>
+                        <li><a href="{{ route('content.length') }}" class="sidebar-link {{ request()->routeIs('content.length') ? 'is-active' : '' }}" @if(request()->routeIs('content.length')) aria-current="page" @endif>Mots par longueur</a></li>
+                        <li><a href="{{ route('content.games') }}" class="sidebar-link {{ request()->routeIs('content.games') ? 'is-active' : '' }}" @if(request()->routeIs('content.games')) aria-current="page" @endif>Idées de jeux</a></li>
+                        <li><a href="{{ route('content.api-guide') }}" class="sidebar-link {{ request()->routeIs('content.api-guide') ? 'is-active' : '' }}" @if(request()->routeIs('content.api-guide')) aria-current="page" @endif>Guide de l’API</a></li>
                     </ul>
                 </div>
             </li>
 
-            <li class="mb-1">
-                <a href="{{ route('blog.index') }}" class="btn btn-toggle align-items-center rounded w-100 text-start">
+            <li class="sidebar-nav-group">
+                <a href="{{ route('blog.index') }}" class="sidebar-direct-link {{ request()->routeIs('blog.*') ? 'is-active' : '' }}" @if(request()->routeIs('blog.*')) aria-current="page" @endif>
                     Blog
                 </a>
             </li>
@@ -56,8 +63,8 @@
              data-full-width-responsive="true"></ins>
     </div>
 
-    <div class="mt-auto pt-3">
-        <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="brissou" data-color="#5F7FFF" data-emoji="" data-font="Lato" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#ffffff" data-coffee-color="#FFDD00"></script>
+    <div class="mt-auto pt-3 sidebar-bottom">
+        <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="brissou" data-color="#356DF3" data-emoji="" data-font="Lato" data-text="Soutenir le projet" data-outline-color="#000000" data-font-color="#ffffff" data-coffee-color="#FFDD00"></script>
         <div class="sidebar-legal text-center small mt-3">
             <a href="{{ route('content.about') }}">À propos</a>
             <span aria-hidden="true">·</span>

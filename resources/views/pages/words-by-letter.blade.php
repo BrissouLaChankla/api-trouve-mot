@@ -31,6 +31,7 @@
                 <li class="breadcrumb-item active" aria-current="page">Mots par lettre</li>
             </ol>
         </nav>
+        <p class="content-eyebrow mb-3">Outil gratuit</p>
         <h1 class="display-5 mb-3">Trouver des mots commençant par une lettre</h1>
         <p class="lead text-muted">Sélectionnez une initiale de A à Z pour obtenir des mots français variés. Le filtre convient aux jeux de lettres, aux listes de vocabulaire et aux contraintes d’écriture.</p>
 

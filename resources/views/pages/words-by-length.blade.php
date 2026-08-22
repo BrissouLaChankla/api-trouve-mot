@@ -31,6 +31,7 @@
                 <li class="breadcrumb-item active" aria-current="page">Mots par longueur</li>
             </ol>
         </nav>
+        <p class="content-eyebrow mb-3">Outil gratuit</p>
         <h1 class="display-5 mb-3">Générateur de mots par longueur</h1>
         <p class="lead text-muted">Recherchez des mots selon un nombre de lettres exact, minimum ou maximum. Le filtre aide à régler la difficulté d’un jeu, remplir une grille ou respecter une contrainte de création.</p>
 
