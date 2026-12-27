@@ -61,7 +61,7 @@ Assurez-vous que votre `.env` en production contient :
 APP_URL=https://trouve-mot.fr
 APP_ENV=production
 APP_DEBUG=false
-BEATRICE_API_KEY=35e6fafc-82b3-421a-9e74-57d21a92450c
+BEATRICE_API_KEY=la-cle-du-projet-dans-beatrice
 ```
 
 ### Vérifications après déploiement

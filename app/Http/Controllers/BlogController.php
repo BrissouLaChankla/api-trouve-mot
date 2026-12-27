@@ -10,13 +10,13 @@ class BlogController extends Controller
 {
     private function getApiToken()
     {
-        return env('BEATRICE_API_KEY', '35e6fafc-82b3-421a-9e74-57d21a92450c');
+        return config('services.beatrice.key');
     }
 
     private function fetchArticles($params = [])
     {
         $token = $this->getApiToken();
-        $url = 'https://beatrice.app/api/articles';
+        $url = config('services.beatrice.url') . '/api/articles';
         
         $queryParams = array_merge(['token' => $token], $params);
         
@@ -64,7 +64,7 @@ class BlogController extends Controller
         
         for ($attempt = 1; $attempt <= $maxRetries; $attempt++) {
             try {
-                $response = Http::timeout(10)->get("https://beatrice.app/api/articles/{$slug}", [
+                $response = Http::timeout(10)->get(config('services.beatrice.url') . "/api/articles/{$slug}", [
                     'token' => $token
                 ]);
                 
@@ -187,7 +187,7 @@ class BlogController extends Controller
             $featuredCacheKey = "blog_featured_{$slug}_{$firstTag}";
             $featuredArticles = Cache::remember($featuredCacheKey, 3600, function () use ($firstTag, $slug, $token) {
                 try {
-                    $response = Http::timeout(10)->get('https://beatrice.app/api/articles', [
+                    $response = Http::timeout(10)->get(config('services.beatrice.url') . '/api/articles', [
                         'limit' => 3,
                         'published' => 'published',
                         'tag' => $firstTag,
@@ -223,7 +223,7 @@ class BlogController extends Controller
         
         $articles = Cache::remember($cacheKey, 3600, function () use ($token) {
             try {
-                $response = Http::timeout(10)->get('https://beatrice.app/api/articles', [
+                $response = Http::timeout(10)->get(config('services.beatrice.url') . '/api/articles', [
                     'token' => $token,
                     'limit' => 1000 // Récupérer un maximum d'articles
                 ]);

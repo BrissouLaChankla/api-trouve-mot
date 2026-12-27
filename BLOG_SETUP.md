@@ -5,7 +5,7 @@
 Pour que le blog fonctionne correctement, vous devez ajouter le token API Beatrice dans votre fichier `.env` :
 
 ```env
-BEATRICE_API_KEY=35e6fafc-82b3-421a-9e74-57d21a92450c
+BEATRICE_API_KEY=la-cle-du-projet-dans-beatrice
 ```
 
 **Note :** Si le token n'est pas défini dans le `.env`, le contrôleur utilisera la valeur par défaut fournie. Cependant, il est recommandé de le mettre dans le `.env` pour des raisons de sécurité.

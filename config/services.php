@@ -31,4 +31,10 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    // Lu avec config() : env() ne répond plus dès que `php artisan config:cache` a tourné.
+    'beatrice' => [
+        'url' => env('BEATRICE_URL', 'https://beatrice.brice-eliasse.com'),
+        'key' => env('BEATRICE_API_KEY'),
+    ],
+
 ];

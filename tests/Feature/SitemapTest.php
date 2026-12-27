@@ -12,7 +12,7 @@ class SitemapTest extends TestCase
     {
         Cache::flush();
         Http::fake([
-            'beatrice.app/*' => Http::response(['data' => []]),
+            'beatrice.brice-eliasse.com/*' => Http::response(['data' => []]),
         ]);
 
         $response = $this->get('/sitemap.xml');
